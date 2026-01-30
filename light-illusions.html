@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natural Light Illusions Around the World</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .locations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .location-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .location-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .location-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+        }
+
+        .location-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .location-country {
+            opacity: 0.9;
+            font-size: 0.9em;
+        }
+
+        .location-content {
+            padding: 20px;
+        }
+
+        .phenomenon {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .description {
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .best-time {
+            background: #f0f4ff;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .generate-btn:hover {
+            opacity: 0.9;
+        }
+
+        .generate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .image-container {
+            margin-top: 15px;
+            min-height: 200px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .loading {
+            color: #667eea;
+            font-style: italic;
+        }
+
+        .error {
+            color: #f5576c;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .info-box {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            color: white;
+            margin-top: 30px;
+        }
+
+        .info-box h2 {
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+
+        .info-box p {
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        @media (max-width: 768px) {
+            .locations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ Natural Light Illusions Around the World</h1>
+            <p class="subtitle">Discover Earth's most spectacular optical phenomena and visualize their beauty</p>
+        </header>
+
+        <div class="locations-grid" id="locationsGrid"></div>
+
+        <div class="info-box">
+            <h2>About Natural Light Illusions</h2>
+            <p>
+                Natural light illusions occur when sunlight or moonlight interacts with the atmosphere, water, ice crystals, 
+                or minerals in unique ways. These phenomena create spectacular visual displays that have captivated humans 
+                for millennia. From the dancing auroras of polar regions to the mysterious light pillars of cold climates, 
+                each illusion tells a story of physics, geography, and the incredible beauty of our natural world.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const locations = [
+            {
+                name: "Tromsø",
+                country: "Norway",
+                phenomenon: "Aurora Borealis (Northern Lights)",
+                description: "Dancing curtains of green, purple, and red light caused by solar particles colliding with Earth's atmosphere.",
+                bestTime: "September to April, during dark winter nights",
+                prompt: "Aurora borealis dancing over snow-covered mountains in Tromsø Norway, vibrant green and purple curtains of light in the night sky, dramatic atmospheric display, long exposure photography style, ethereal and magical"
+            },
+            {
+                name: "Antelope Canyon",
+                country: "Arizona, USA",
+                phenomenon: "Light Beams",
+                description: "Stunning sunbeams penetrate through narrow slot canyon openings, creating ethereal columns of light in the dusty air.",
+                bestTime: "March to October, midday (11am-1pm)",
+                prompt: "Dramatic sunbeams streaming through narrow slot canyon, golden light rays illuminating red sandstone walls, dust particles visible in light beams, otherworldly orange and red colors, Antelope Canyon Arizona"
+            },
+            {
+                name: "Salar de Uyuni",
+                country: "Bolivia",
+                phenomenon: "Mirror Effect",
+                description: "The world's largest salt flat creates a perfect mirror when covered with a thin layer of water, reflecting the sky.",
+                bestTime: "December to April (rainy season)",
+                prompt: "Endless mirror reflection of clouds on flooded salt flats, perfect symmetry between sky and ground, person standing on reflective surface, surreal dreamlike landscape, Bolivia salt flats, white hexagonal patterns"
+            },
+            {
+                name: "Vatnajökull",
+                country: "Iceland",
+                phenomenon: "Ice Cave Blue Light",
+                description: "Ancient compressed ice absorbs all colors except blue, creating glowing azure caverns beneath the glacier.",
+                bestTime: "November to March",
+                prompt: "Glowing blue ice cave interior, translucent glacier ice with deep azure and turquoise colors, natural ice formations, light filtering through ancient compressed ice, mystical frozen cavern in Iceland"
+            },
+            {
+                name: "Grand Prismatic Spring",
+                country: "Wyoming, USA",
+                phenomenon: "Rainbow Hot Spring",
+                description: "Thermophilic bacteria create vibrant rainbow rings of orange, yellow, green, and blue around the steaming spring.",
+                bestTime: "Summer for best colors, early morning for steam",
+                prompt: "Aerial view of massive rainbow-colored hot spring, concentric rings of orange, yellow, green and deep blue, steam rising from turquoise center, Yellowstone geothermal pool, vibrant natural colors"
+            },
+            {
+                name: "Lake Natron",
+                country: "Tanzania",
+                phenomenon: "Pink Illusion",
+                description: "High alkalinity and algae create an otherworldly pink and red surface, with salt formations resembling alien landscapes.",
+                bestTime: "Dry season (June to October)",
+                prompt: "Surreal pink and red alkaline lake, flamingos reflected in crimson water, white salt crystal formations, dramatic pink hues, alien-like landscape, Lake Natron Tanzania, aerial perspective"
+            },
+            {
+                name: "Lapland",
+                country: "Finland",
+                phenomenon: "Light Pillars",
+                description: "Vertical columns of light appear in the sky when ice crystals in the air reflect city lights or the sun.",
+                bestTime: "Winter nights when temperature is below -10°C",
+                prompt: "Vertical pillars of light reaching into winter sky, ice crystal reflections creating colorful columns above snowy forest, cold winter night in Lapland, ethereal atmospheric phenomenon, northern lights colors"
+            },
+            {
+                name: "Waitomo Caves",
+                country: "New Zealand",
+                phenomenon: "Glowworm Galaxy",
+                description: "Thousands of bioluminescent glowworms create a starry constellation on cave ceilings above underground streams.",
+                bestTime: "Year-round, best in complete darkness",
+                prompt: "Thousands of glowing blue-green lights on cave ceiling like stars, underground river reflecting bioluminescent glowworms, magical constellation effect in dark cavern, New Zealand cave, ethereal blue glow"
+            },
+            {
+                name: "Racetrack Playa",
+                country: "California, USA",
+                phenomenon: "Sailing Stones Light Trails",
+                description: "Mysterious rocks leave trails across the desert floor, creating surreal patterns visible at sunrise and sunset.",
+                bestTime: "Winter after rain, dawn or dusk",
+                prompt: "Large rocks with long trails across cracked desert floor, golden hour lighting, mysterious patterns in dried lakebed, Death Valley landscape, surreal geological phenomenon, dramatic shadows"
+            }
+        ];
+
+        function generateImage(location, cardElement) {
+            const imageContainer = cardElement.querySelector('.image-container');
+            const generateBtn = cardElement.querySelector('.generate-btn');
+            
+            generateBtn.disabled = true;
+            imageContainer.innerHTML = '<div class="loading">Generating image...</div>';
+
+            fetch('https://api.anthropic.com/v1/messages', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    model: 'claude-sonnet-4-20250514',
+                    max_tokens: 1000,
+                    messages: [{
+                        role: 'user',
+                        content: `Generate an image of this natural phenomenon: ${location.prompt}`
+                    }],
+                    tools: [{
+                        type: 'computer_use_bash_20250204',
+                        name: 'bash'
+                    }]
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Look for image data in the response
+                let imageGenerated = false;
+                
+                if (data.content) {
+                    for (let item of data.content) {
+                        if (item.type === 'image') {
+                            const img = document.createElement('img');
+                            img.src = `data:${item.source.media_type};base64,${item.source.data}`;
+                            img.alt = location.phenomenon;
+                            imageContainer.innerHTML = '';
+                            imageContainer.appendChild(img);
+                            imageGenerated = true;
+                            break;
+                        }
+                    }
+                }
+                
+                if (!imageGenerated) {
+                    imageContainer.innerHTML = '<div class="error">Image generation not available. The API needs additional configuration for image generation.</div>';
+                }
+                
+                generateBtn.disabled = false;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                imageContainer.innerHTML = '<div class="error">Unable to generate image. Please try again.</div>';
+                generateBtn.disabled = false;
+            });
+        }
+
+        function createLocationCard(location) {
+            const card = document.createElement('div');
+            card.className = 'location-card';
+            
+            card.innerHTML = `
+                <div class="location-header">
+                    <div class="location-name">${location.name}</div>
+                    <div class="location-country">${location.country}</div>
+                </div>
+                <div class="location-content">
+                    <div class="phenomenon">${location.phenomenon}</div>
+                    <div class="description">${location.description}</div>
+                    <div class="best-time">
+                        <strong>Best Time:</strong> ${location.bestTime}
+                    </div>
+                    <button class="generate-btn">Generate Image</button>
+                    <div class="image-container">
+                        <div style="color: #999; text-align: center; padding: 20px;">
+                            Click "Generate Image" to visualize this phenomenon
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const generateBtn = card.querySelector('.generate-btn');
+            generateBtn.addEventListener('click', () => generateImage(location, card));
+            
+            return card;
+        }
+
+        // Initialize the page
+        const grid = document.getElementById('locationsGrid');
+        locations.forEach(location => {
+            grid.appendChild(createLocationCard(location));
+        });
+    </script>
+</body>
+</html>
